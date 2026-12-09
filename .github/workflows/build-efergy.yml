@@ -1,0 +1,30 @@
+name: Build Efergy CC1101 Firmware
+
+on:
+  push:
+    branches: [ development, main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PlatformIO
+        run: pip install -U platformio
+
+      - name: Build firmware
+        run: pio run -e esp32dev-rtl_433-efergy
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: esp32dev-rtl_433-efergy-firmware
+          path: .pio/build/esp32dev-rtl_433-efergy/firmware.bin
